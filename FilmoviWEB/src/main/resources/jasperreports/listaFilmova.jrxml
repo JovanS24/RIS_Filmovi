@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="listaFilmova" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="fb79e45c-be7c-4d95-9989-799844d023b6">
+	<field name="naziv" class="java.lang.String"/>
+	<field name="godinaIzlaska" class="java.lang.Integer"/>
+	<field name="trajanje" class="java.lang.Integer"/>
+	<field name="korisnik.ime" class="java.lang.String"/>
+	<field name="korisnik.prezime" class="java.lang.String"/>
+	<field name="idFilm" class="java.lang.Integer"/>
+	<variable name="brojFilmova" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{idFilm}]]></variableExpression>
+	</variable>
+	<title>
+		<band height="60">
+			<staticText>
+				<reportElement x="70" y="10" width="420" height="30" uuid="8ba410ef-03cb-4532-9552-03052f5f13e7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="22"/>
+				</textElement>
+				<text><![CDATA[Lista svih filmova/serija]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="30">
+			<staticText>
+				<reportElement x="50" y="0" width="180" height="30" uuid="791bfe23-fe6a-45fb-8fa9-c87e9d8a0f93"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Naziv]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="230" y="0" width="80" height="30" uuid="e503e528-fd21-4298-92ec-115d9b637134"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Godina]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="310" y="0" width="80" height="30" uuid="28ce0187-e335-4213-b03b-9b91f1dc431d"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Trajanje]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="390" y="0" width="120" height="30" uuid="71923f10-308c-4d5d-9aef-a56399bec2c7"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Dodao]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="30">
+			<textField>
+				<reportElement x="50" y="0" width="180" height="30" uuid="d3b5a25f-0652-48c0-be52-95e9aa1a5b9b"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{naziv}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="230" y="0" width="80" height="30" uuid="9ec3a30e-ad14-44c5-8c43-18440b2aabf1"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{godinaIzlaska}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="0" width="80" height="30" uuid="9292656d-5279-45e6-b19e-6ca78d07fb8b"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{trajanje} + " min"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="390" y="0" width="120" height="30" uuid="cb924597-cf1f-4735-9e9f-089b7567b324"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{korisnik.ime} + " " + $F{korisnik.prezime}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="50">
+			<textField>
+				<reportElement x="230" y="10" width="100" height="30" uuid="1ba5cdb4-30f2-4d9f-9829-c233d450e743"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="50">
+			<staticText>
+				<reportElement x="180" y="20" width="100" height="30" uuid="e97592c5-5685-4195-bc9a-283806d853d0"/>
+				<text><![CDATA[Ukupno naslova:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="280" y="20" width="100" height="30" uuid="d7d38c89-efbf-4e8e-a796-36d8b7a77dcc"/>
+				<textFieldExpression><![CDATA[$V{brojFilmova}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

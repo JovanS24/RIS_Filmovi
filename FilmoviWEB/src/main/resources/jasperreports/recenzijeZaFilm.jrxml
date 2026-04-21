@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="recenzijeZaFilm" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="27b35acc-0275-4fb9-8ec4-e6c1b6f74477">
+	<parameter name="nazivFilma" class="java.lang.String"/>
+	<field name="korisnik.ime" class="java.lang.String"/>
+	<field name="korisnik.prezime" class="java.lang.String"/>
+	<field name="ocena" class="java.lang.Integer"/>
+	<field name="komentar" class="java.lang.String"/>
+	<field name="datumRecenzije" class="java.util.Date"/>
+	<field name="idRecenzija" class="java.lang.Integer"/>
+	<variable name="brojRecenzija" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{idRecenzija}]]></variableExpression>
+	</variable>
+	<title>
+		<band height="99">
+			<staticText>
+				<reportElement x="67" y="10" width="420" height="30" uuid="27c4b12c-3cac-4512-afc6-d4a8cd7d09df"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="22"/>
+				</textElement>
+				<text><![CDATA[Izvestaj recenzija]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="93" y="68" width="130" height="30" uuid="d0ee189d-86db-4390-88c1-3e6b7cc2e225"/>
+				<text><![CDATA[Recenzije za film:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="223" y="68" width="200" height="30" uuid="c36e0647-bdb1-4a98-b799-bc50a5bf8a73"/>
+				<textFieldExpression><![CDATA[$P{nazivFilma}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="30">
+			<staticText>
+				<reportElement x="30" y="0" width="100" height="30" uuid="08f0b11b-073a-4c5c-a8b4-7b612d8add24"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Ime]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="130" y="0" width="100" height="30" uuid="f3cf810e-0bb6-4b35-a57d-9878dc4eeb51"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Prezime]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="230" y="0" width="60" height="30" uuid="e2d17592-373e-4adc-af59-2a7127a949af"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Ocena]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="290" y="0" width="140" height="30" uuid="6b145715-b413-48f7-bace-76ee0455af08"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Komentar]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="430" y="0" width="100" height="30" uuid="3e448c06-2f3f-4ea1-8f3a-abb1c6124018"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Datum]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="30">
+			<textField>
+				<reportElement x="30" y="0" width="100" height="30" uuid="2ac8c2e5-ead1-4be3-a2c8-d2068f87c089"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{korisnik.ime}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="130" y="0" width="100" height="30" uuid="92a9d52b-73b6-46eb-a220-c3a5198891fb"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{korisnik.prezime}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="230" y="0" width="60" height="30" uuid="ed41be70-d1d0-493a-b10d-20bf8dd77eff"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{ocena}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="290" y="0" width="140" height="30" uuid="3d2b3c5b-513f-4236-99b2-04be55be8388"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{komentar}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="430" y="0" width="100" height="30" uuid="21bc430e-593a-45a0-a6cc-6f64c5b103f8"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datumRecenzije}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="50">
+			<textField>
+				<reportElement x="227" y="10" width="100" height="30" uuid="5e04d7a6-2b03-4a53-9fef-e498ec63823d"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="50">
+			<staticText>
+				<reportElement x="153" y="20" width="120" height="30" uuid="6c8724ff-83c6-4104-a0c1-b4dfb8e261a0"/>
+				<text><![CDATA[Ukupno recenzija:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="273" y="20" width="100" height="30" uuid="2424fb6c-a84b-43e2-af21-c395aa20d13a"/>
+				<textFieldExpression><![CDATA[$V{brojRecenzija}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
